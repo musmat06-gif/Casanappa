@@ -1,130 +1,105 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASANAPPA | Vera Pelle Italiana - Napoli</title>
-  <style>
-    :root { --bg: #FAF8F5; --surface: #FFFFFF; --text: #1A1816; --muted: #6B655F; --accent: #8B4513; --border: #E8E2D9; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Georgia, serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .topbar { background: #1A1816; color: #FAF8F5; text-align: center; padding: 10px; font-size: 12px; }
-    .topbar span { color: #D4A373; font-weight: bold; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 5%; position: sticky; top: 0; z-index: 10; }
-    .brand-name { font-size: 28px; font-weight: bold; letter-spacing: 3px; display: block; line-height: 1; }
-    .brand-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-top: 5px; display: block; }
-    .hero { padding: 36px 5%; max-width: 1000px; margin: 0 auto; }
-    .badge { display: inline-block; background: #EFE9E0; color: #5C2D0C; padding: 6px 12px; border-radius: 50px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 14px; }
-    .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-    .price-banner { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }
-    .big-price { font-size: 36px; font-weight: bold; color: var(--accent); }
-    .btn-primary { display: block; text-align: center; background: var(--text); color: #fff; padding: 15px; text-decoration: none; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; margin-bottom: 28px; }
-    .label-showcase { background: var(--surface); border: 1px solid var(--border); padding: 24px 16px; border-radius: 12px; text-align: center; }
-    .woven-label { background: #1C1917; color: #F5EFE6; border: 2px dashed #8C6D46; padding: 20px 14px; max-width: 280px; margin: 0 auto 14px; }
-    .woven-title { font-size: 24px; letter-spacing: 4px; font-weight: bold; color: #E6C79C; }
-    .woven-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; color: #D6CFC7; }
-    .woven-origin { font-size: 9px; letter-spacing: 1px; margin-top: 8px; color: #A89F91; border-top: 1px solid #38322E; padding-top: 8px; }
-    .catalog { padding: 20px 5% 50px; max-width: 1000px; margin: 0 auto; }
-    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
-    .filter-btn { background: var(--surface); border: 1px solid var(--border); padding: 8px 16px; border-radius: 50px; font-size: 13px; cursor: pointer; }
-    .filter-btn.active { background: var(--text); color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .card-img { width: 100%; height: 290px; object-fit: cover; display: block; background: #EAE4DC; }
-    .card-body { padding: 16px; }
-    .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: bold; }
-    .card-title { font-size: 22px; margin: 4px 0 6px; }
-    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
-    .price { font-size: 26px; font-weight: bold; }
-    .btn-card { background: var(--text); color: #fff; border: none; padding: 10px 14px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .story { background: #1A1816; color: #FAF8F5; padding: 50px 5%; text-align: center; }
-    .story h2 { font-size: 32px; color: #E6C79C; margin-bottom: 14px; }
-    .pillar { border: 1px solid #332E2A; padding: 18px; border-radius: 8px; margin-top: 14px; }
-    .pillar h4 { color: #E6C79C; margin-bottom: 6px; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 99; align-items: center; justify-content: center; padding: 20px; }
-    .modal.open { display: flex; }
-    .modal-content { background: var(--surface); max-width: 440px; width: 100%; border-radius: 10px; padding: 22px; position: relative; }
-    .close-modal { position: absolute; top: 10px; right: 16px; font-size: 26px; border: none; background: none; cursor: pointer; }
-    .sizes { display: flex; gap: 8px; margin: 12px 0 18px; }
-    .size-btn { border: 1px solid var(--border); background: var(--bg); padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; }
-    .size-btn.selected { background: var(--text); color: #fff; }
-    .btn-wa { display: block; text-align: center; background: #1E9E4E; color: #fff; text-decoration: none; padding: 14px; border-radius: 6px; font-weight: bold; }
-    footer { text-align: center; padding: 24px 5%; font-size: 12px; color: var(--muted); }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASANAPPA | Alta Pelletteria Artigianale — Napoli</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#fff;--cream:#F7F5F0;--ink:#0F0E0D;--muted:#6B665F;--gold:#A67C46;--line:#E5E0D8;--wa:#1B8A44}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.top{background:var(--ink);color:#F5F2EC;text-align:center;padding:9px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.top span{color:#DEC08F;font-weight:700}
+header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:90}
+.h-in{max-width:1440px;margin:0 auto;padding:15px 4%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav-l{display:flex;gap:22px}.nav-l a{text-decoration:none;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.logo{text-align:center;text-decoration:none;color:var(--ink)}
+.logo b{font-family:'Cinzel',serif;font-size:26px;letter-spacing:5px;display:block;line-height:1}
+.logo small{font-size:9px;letter-spacing:2.8px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.nav-r a{text-decoration:none;color:var(--muted);font-size:12px;font-weight:600}
+.cart-btn{background:var(--ink);color:#fff;border:none;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cart-btn span{background:#fff;color:var(--ink);padding:1px 6px;font-weight:800}
+.m-bar{display:none;background:var(--cream);border-bottom:1px solid var(--line);padding:9px;justify-content:center;gap:18px}
+.m-bar a{text-decoration:none;color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.hero{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;border-bottom:1px solid var(--line)}
+.hero-l{padding:64px 7%;background:var(--cream);display:flex;flex-direction:column;justify-content:center}
+.eye{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.5vw,60px);line-height:1.06;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:15px;max-width:480px;margin-bottom:26px}
+.p-box{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
+.p-big{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;line-height:1}
+.p-old{text-decoration:line-through;color:var(--muted);font-size:14px}
+.p-tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-b{background:var(--ink);color:#fff;text-decoration:none;padding:15px 28px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;border:1px solid var(--ink)}
+.btn-w{background:transparent;color:var(--ink);text-decoration:none;padding:15px 24px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;border:1px solid var(--ink)}
+.hero-r{background:#121110;display:flex;align-items:center;justify-content:center;padding:40px;position:relative;overflow:hidden}
+.hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.tag-card{position:relative;z-index:2;background:rgba(15,14,13,.93);border:1px solid #8C6D46;padding:28px;max-width:320px;width:100%;text-align:center}
+.tag-in{border:1px dashed #8C6D46;padding:22px 14px}
+.tag-in b{font-family:'Cinzel',serif;font-size:24px;letter-spacing:5px;color:#E6C79C;display:block}
+.tag-in span{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:#EAE5DC;display:block;margin-top:8px}
+.tag-in small{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#A69D90;display:block;margin-top:10px;padding-top:10px;border-top:1px solid #2E2A25}
+.cat-sec{max-width:1440px;margin:0 auto;padding:64px 4%}
+.s-head{text-align:center;margin-bottom:34px}
+.s-head h2{font-family:'Cormorant Garamond',serif;font-size:42px;margin-bottom:6px}
+.f-bar{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:40px}
+.g-sw{display:flex;border:1px solid var(--ink)}
+.g-btn{background:transparent;border:none;padding:11px 24px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
+.g-btn.act{background:var(--ink);color:#fff}
+.c-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{background:var(--cream);border:1px solid var(--line);padding:8px 16px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--muted)}
+.pill.act{border-color:var(--ink);color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 20px}
+.card{display:flex;flex-direction:column}
+.c-img{position:relative;aspect-ratio:3/4;background:var(--cream);overflow:hidden;margin-bottom:12px}
+.c-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.c-tag{position:absolute;top:10px;left:10px;background:#fff;padding:4px 9px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.c-top{display:flex;justify-content:space-between;align-items:baseline}
+.c-code{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.c-pr{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700}
+.c-tit{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;margin:3px 0 10px;line-height:1.2}
+.btn-sel{width:100%;background:transparent;border:1px solid var(--ink);padding:11px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;margin-top:auto}
+.btn-sel:hover{background:var(--ink);color:#fff}
+.atelier{background:var(--ink);color:#F5F2EC;padding:70px 4%}
+.at-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.atelier h2{font-family:'Cormorant Garamond',serif;font-size:40px;color:#DEC08F;margin-bottom:16px}
+.atelier p{color:#C7C1B8;font-size:15px;margin-bottom:14px}
+.at-box{border:1px solid #2E2B27;padding:30px;background:#171513}
+.at-box h3{font-family:'Cinzel',serif;font-size:18px;letter-spacing:3px;color:#DEC08F;margin-bottom:16px}
+.i-row{padding:10px 0;border-bottom:1px solid #262320;font-size:13px}
+.i-row b{display:inline-block;width:105px;color:#9E9689;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.ov,.dr-w{display:none;position:fixed;inset:0;background:rgba(15,14,13,.7);z-index:250;align-items:center;justify-content:center;padding:20px}
+.dr-w{justify-content:flex-end;padding:0}
+.ov.open,.dr-w.open{display:flex}
+.mod{background:#fff;max-width:420px;width:100%;padding:28px;position:relative;border:1px solid var(--ink)}
+.x-btn{position:absolute;top:12px;right:16px;background:none;border:none;font-size:24px;cursor:pointer}
+.sz-r{display:flex;gap:8px;margin:14px 0 22px}
+.sz{flex:1;padding:10px 0;border:1px solid var(--line);background:var(--cream);font-weight:700;font-size:12px;cursor:pointer}
+.sz.act{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dr{background:#fff;width:100%;max-width:410px;height:100%;display:flex;flex-direction:column;padding:24px}
+.dr-t{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dr-b{flex:1;overflow-y:auto;padding:12px 0}
+.c-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.btn-wa{display:block;width:100%;text-align:center;background:var(--wa);color:#fff;text-decoration:none;padding:15px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer}
+footer{background:var(--cream);border-top:1px solid var(--line);text-align:center;padding:30px 4%;font-size:12px;color:var(--muted)}
+@media(max-width:900px){.nav-l,.nav-r a{display:none}.m-bar{display:flex}.h-in{grid-template-columns:auto 1fr auto}.logo{text-align:left}.logo b{font-size:21px;letter-spacing:3px}.hero,.at-in{grid-template-columns:1fr}.hero-l{padding:42px 5%}.hero-r{min-height:320px}}
+</style>
 </head>
 <body>
-  <div class="topbar sans">Laboratorio Artigianale a Napoli • 100% Vera Pelle Italiana • <span>Prezzo Diretto €140</span></div>
-  <header>
-    <span class="brand-name">CASANAPPA</span>
-    <span class="brand-sub sans">Laboratorio Pelle • Napoli</span>
-  </header>
-
-  <section class="hero">
-    <span class="badge sans">Artigianato Napoletano dal 1986</span>
-    <h1>Giubbini in Vera Pelle Italiana, Cuciti a Mano.</h1>
-    <p class="sans">Da quasi 40 anni i nostri maestri artigiani lavorano a Napoli solo pellami italiani selezionati. Nessun intermediario: qualità sartoriale direttamente dal laboratorio.</p>
-    <div class="price-banner">
-      <div class="big-price">€140</div>
-      <div class="sans" style="font-size:13px; color:#6B655F;"><strong>Prezzo Unico di Laboratorio</strong><br>Tutti i modelli • Pelle 100% Italiana</div>
-    </div>
-    <a href="#collezione" class="btn-primary sans">Scopri i Modelli</a>
-
-    <div class="label-showcase">
-      <div class="woven-label">
-        <div class="woven-title">CASANAPPA</div>
-        <div class="woven-sub sans">100% Vera Pelle Italiana</div>
-        <div class="woven-origin sans">Fatto a Mano a Napoli • Tradizione Artigiana</div>
-      </div>
-      <p class="sans" style="font-size:13px; color:#6B655F;">Ogni giubbino esce dal laboratorio con l'etichetta originale <strong>Casanappa</strong>, garanzia di vera pelle e lavorazione artigianale.</p>
-    </div>
-  </section>
-
-  <section id="collezione" class="catalog">
-    <h2 style="text-align:center; font-size:32px;">La Collezione Casanappa</h2>
-    <div class="filters sans">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">Tutti</button>
-      <button class="filter-btn" onclick="filterProducts('biker', this)">Biker</button>
-      <button class="filter-btn" onclick="filterProducts('giacca', this)">Giacche</button>
-      <button class="filter-btn" onclick="filterProducts('bomber', this)">Bomber</button>
-    </div>
-    <div class="grid" id="product-grid"></div>
-  </section>
-
-  <section class="story">
-    <h2>Quasi 40 Anni di Arte Pelle a Napoli</h2>
-    <p class="sans" style="color:#D6CFC7; font-size:15px;">Casanappa nasce dall'esperienza di chi taglia e cuce la pelle a mano da una vita nel cuore di Napoli.</p>
-    <div class="pillar sans"><h4>100% Pelle Italiana</h4><p style="font-size:14px; color:#D6CFC7;">Solo nappa e camoscio di prima scelta delle migliori concerie italiane.</p></div>
-    <div class="pillar sans"><h4>Prezzo Diretto €140</h4><p style="font-size:14px; color:#D6CFC7;">Vendiamo direttamente dal laboratorio senza negozianti o intermediari.</p></div>
-    <div class="pillar sans"><h4>Fatto a Napoli</h4><p style="font-size:14px; color:#D6CFC7;">Taglio e cuciture eseguite a mano da artigiani con quasi 40 anni di mestiere.</p></div>
-  </section>
-
-  <div class="modal" id="orderModal">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal()">×</button>
-      <div class="card-cat sans" id="modalCat">Modello</div>
-      <h3 id="modalTitle" style="font-size:26px; margin:6px 0;">Nome Giubbino</h3>
-      <p class="sans" id="modalDesc" style="font-size:14px; color:#6B655F; margin-bottom:12px;"></p>
-      <div class="sans" style="font-weight:bold; color:#8B4513; font-size:18px;">€140 • Vera Pelle 100% Italiana</div>
-      <div class="sans" style="margin-top:14px; font-size:13px; font-weight:bold;">Seleziona la taglia:</div>
-      <div class="sizes sans">
-        <button class="size-btn" onclick="selectSize(this)">S</button>
-        <button class="size-btn selected" onclick="selectSize(this)">M</button>
-        <button class="size-btn" onclick="selectSize(this)">L</button>
-        <button class="size-btn" onclick="selectSize(this)">XL</button>
-        <button class="size-btn" onclick="selectSize(this)">XXL</button>
-      </div>
-      <a id="waLink" href="#" target="_blank" class="btn-wa sans">Ordina su WhatsApp</a>
-    </div>
+<div class="top">Pelletteria Artigianale Casoria (Napoli) • <span>100% Vera Pelle Italiana</span> • Prezzo Diretto <span>€140</span></div>
+<header>
+  <div class="h-in">
+    <nav class="nav-l"><a href="#collezione" onclick="setG('uomo')">Uomo</a><a href="#collezione" onclick="setG('donna')">Donna</a><a href="#atelier">Atelier</a><a href="#contatti">Contatti</a></nav>
+    <a href="#" class="logo"><b>CASANAPPA</b><small>Alta Pelletteria • Napoli</small></a>
+    <div class="nav-r"><a href="tel:+393287647670">Tel. 328 764 7670</a><button class="cart-btn" onclick="openC()">Carrello <span id="bCnt">0</span></button></div>
   </div>
+  <div class="m-bar"><a href="#collezione" onclick="setG('uomo')">Uomo (20)</a><a href="#collezione" onclick="setG('donna')">Donna (25)</a><a href="#contatti">Contatti</a></div>
+</header>
 
-  <footer class="sans"><strong>CASANAPPA</strong> — Laboratorio Artigianale in Vera Pelle • Napoli<br>Tutti i giubbini a €140 • Spedizione in tutta Italia</footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "393330000000";
-    const u = "https://unsplash.com";
-    const q = "?auto=format&fit=crop&w=700&q=80";
-    const products = [
-      { id: 1, name: "Biker Partenope Nero", category: "biker", catLabel: "Biker", desc: "Nappa di agnello pieno fiore morbidissima, zip in metallo spazzolato e collo coreano.", img: u + "1551028719-00167b16eac5" + q },
+<section class="hero">
+  <div class="hero-l">
+    <div class="eye">Laboratorio di Casoria (Napoli)</div>
+    <h1>L'Arte della Vera Pelle Italiana, Senza Intermediari.</h1>
+    <p>Da quasi 40 anni cuciamo a mano giubbini in nappa e camoscio italiani di prima scelta. Qualità sartoriale direttamente dal nostro banco di lavoro.</p>
