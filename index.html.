@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASANAPPA | Vera Pelle Italiana - Napoli</title>
+  <style>
+    :root { --bg: #FAF8F5; --surface: #FFFFFF; --text: #1A1816; --muted: #6B655F; --accent: #8B4513; --border: #E8E2D9; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .topbar { background: #1A1816; color: #FAF8F5; text-align: center; padding: 10px; font-size: 12px; }
+    .topbar span { color: #D4A373; font-weight: bold; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 5%; position: sticky; top: 0; z-index: 10; }
+    .brand-name { font-size: 28px; font-weight: bold; letter-spacing: 3px; display: block; line-height: 1; }
+    .brand-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-top: 5px; display: block; }
+    .hero { padding: 36px 5%; max-width: 1000px; margin: 0 auto; }
+    .badge { display: inline-block; background: #EFE9E0; color: #5C2D0C; padding: 6px 12px; border-radius: 50px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 14px; }
+    .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .price-banner { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }
+    .big-price { font-size: 36px; font-weight: bold; color: var(--accent); }
+    .btn-primary { display: block; text-align: center; background: var(--text); color: #fff; padding: 15px; text-decoration: none; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; margin-bottom: 28px; }
+    .label-showcase { background: var(--surface); border: 1px solid var(--border); padding: 24px 16px; border-radius: 12px; text-align: center; }
+    .woven-label { background: #1C1917; color: #F5EFE6; border: 2px dashed #8C6D46; padding: 20px 14px; max-width: 280px; margin: 0 auto 14px; }
+    .woven-title { font-size: 24px; letter-spacing: 4px; font-weight: bold; color: #E6C79C; }
+    .woven-sub { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; color: #D6CFC7; }
+    .woven-origin { font-size: 9px; letter-spacing: 1px; margin-top: 8px; color: #A89F91; border-top: 1px solid #38322E; padding-top: 8px; }
+    .catalog { padding: 20px 5% 50px; max-width: 1000px; margin: 0 auto; }
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; }
+    .filter-btn { background: var(--surface); border: 1px solid var(--border); padding: 8px 16px; border-radius: 50px; font-size: 13px; cursor: pointer; }
+    .filter-btn.active { background: var(--text); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .card-img { width: 100%; height: 290px; object-fit: cover; display: block; background: #EAE4DC; }
+    .card-body { padding: 16px; }
+    .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: bold; }
+    .card-title { font-size: 22px; margin: 4px 0 6px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price { font-size: 26px; font-weight: bold; }
+    .btn-card { background: var(--text); color: #fff; border: none; padding: 10px 14px; border-radius: 4px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .story { background: #1A1816; color: #FAF8F5; padding: 50px 5%; text-align: center; }
+    .story h2 { font-size: 32px; color: #E6C79C; margin-bottom: 14px; }
+    .pillar { border: 1px solid #332E2A; padding: 18px; border-radius: 8px; margin-top: 14px; }
+    .pillar h4 { color: #E6C79C; margin-bottom: 6px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 99; align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-content { background: var(--surface); max-width: 440px; width: 100%; border-radius: 10px; padding: 22px; position: relative; }
+    .close-modal { position: absolute; top: 10px; right: 16px; font-size: 26px; border: none; background: none; cursor: pointer; }
+    .sizes { display: flex; gap: 8px; margin: 12px 0 18px; }
+    .size-btn { border: 1px solid var(--border); background: var(--bg); padding: 8px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    .size-btn.selected { background: var(--text); color: #fff; }
+    .btn-wa { display: block; text-align: center; background: #1E9E4E; color: #fff; text-decoration: none; padding: 14px; border-radius: 6px; font-weight: bold; }
+    footer { text-align: center; padding: 24px 5%; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="topbar sans">Laboratorio Artigianale a Napoli • 100% Vera Pelle Italiana • <span>Prezzo Diretto €140</span></div>
+  <header>
+    <span class="brand-name">CASANAPPA</span>
+    <span class="brand-sub sans">Laboratorio Pelle • Napoli</span>
+  </header>
+
+  <section class="hero">
+    <span class="badge sans">Artigianato Napoletano dal 1986</span>
+    <h1>Giubbini in Vera Pelle Italiana, Cuciti a Mano.</h1>
+    <p class="sans">Da quasi 40 anni i nostri maestri artigiani lavorano a Napoli solo pellami italiani selezionati. Nessun intermediario: qualità sartoriale direttamente dal laboratorio.</p>
+    <div class="price-banner">
+      <div class="big-price">€140</div>
+      <div class="sans" style="font-size:13px; color:#6B655F;"><strong>Prezzo Unico di Laboratorio</strong><br>Tutti i modelli • Pelle 100% Italiana</div>
+    </div>
+    <a href="#collezione" class="btn-primary sans">Scopri i Modelli</a>
+
+    <div class="label-showcase">
+      <div class="woven-label">
+        <div class="woven-title">CASANAPPA</div>
+        <div class="woven-sub sans">100% Vera Pelle Italiana</div>
+        <div class="woven-origin sans">Fatto a Mano a Napoli • Tradizione Artigiana</div>
+      </div>
+      <p class="sans" style="font-size:13px; color:#6B655F;">Ogni giubbino esce dal laboratorio con l'etichetta originale <strong>Casanappa</strong>, garanzia di vera pelle e lavorazione artigianale.</p>
+    </div>
+  </section>
+
+  <section id="collezione" class="catalog">
+    <h2 style="text-align:center; font-size:32px;">La Collezione Casanappa</h2>
+    <div class="filters sans">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">Tutti</button>
+      <button class="filter-btn" onclick="filterProducts('biker', this)">Biker</button>
+      <button class="filter-btn" onclick="filterProducts('giacca', this)">Giacche</button>
+      <button class="filter-btn" onclick="filterProducts('bomber', this)">Bomber</button>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <section class="story">
+    <h2>Quasi 40 Anni di Arte Pelle a Napoli</h2>
+    <p class="sans" style="color:#D6CFC7; font-size:15px;">Casanappa nasce dall'esperienza di chi taglia e cuce la pelle a mano da una vita nel cuore di Napoli.</p>
+    <div class="pillar sans"><h4>100% Pelle Italiana</h4><p style="font-size:14px; color:#D6CFC7;">Solo nappa e camoscio di prima scelta delle migliori concerie italiane.</p></div>
+    <div class="pillar sans"><h4>Prezzo Diretto €140</h4><p style="font-size:14px; color:#D6CFC7;">Vendiamo direttamente dal laboratorio senza negozianti o intermediari.</p></div>
+    <div class="pillar sans"><h4>Fatto a Napoli</h4><p style="font-size:14px; color:#D6CFC7;">Taglio e cuciture eseguite a mano da artigiani con quasi 40 anni di mestiere.</p></div>
+  </section>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <div class="card-cat sans" id="modalCat">Modello</div>
+      <h3 id="modalTitle" style="font-size:26px; margin:6px 0;">Nome Giubbino</h3>
+      <p class="sans" id="modalDesc" style="font-size:14px; color:#6B655F; margin-bottom:12px;"></p>
+      <div class="sans" style="font-weight:bold; color:#8B4513; font-size:18px;">€140 • Vera Pelle 100% Italiana</div>
+      <div class="sans" style="margin-top:14px; font-size:13px; font-weight:bold;">Seleziona la taglia:</div>
+      <div class="sizes sans">
+        <button class="size-btn" onclick="selectSize(this)">S</button>
+        <button class="size-btn selected" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+      </div>
+      <a id="waLink" href="#" target="_blank" class="btn-wa sans">Ordina su WhatsApp</a>
+    </div>
+  </div>
+
+  <footer class="sans"><strong>CASANAPPA</strong> — Laboratorio Artigianale in Vera Pelle • Napoli<br>Tutti i giubbini a €140 • Spedizione in tutta Italia</footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "393330000000";
+    const products = [
+      { id: 1, name: "Biker Partenope Nero", category: "biker", catLabel: "Biker", desc: "Nappa di agnello pieno fiore morbidissima, zip in metallo spazzolato e collo coreano.", img: "https://unsplash.com" },
